@@ -8,6 +8,7 @@ if (!supabaseUrl || !supabaseKey) {
   throw new Error('Supabase environment variables are missing.');
 }
 
+// Shared client for authentication checks
 export const supabase = createClient(
   supabaseUrl,
   supabaseKey,
@@ -18,3 +19,22 @@ export const supabase = createClient(
     },
   }
 );
+
+// Create a client that operates with the authenticated user's token
+export const createAuthenticatedClient = (accessToken) => {
+  return createClient(
+    supabaseUrl,
+    supabaseKey,
+    {
+      global: {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      },
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    }
+  );
+};

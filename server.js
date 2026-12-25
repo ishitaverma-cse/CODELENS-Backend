@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import dotenv from 'dotenv';
 import { rateLimit } from 'express-rate-limit';
 import authRoutes from './src/routes/authRoutes.js';
+import codeSubmissionRoutes from './src/routes/codeSubmissionRoutes.js';
 
 dotenv.config();
 
@@ -38,8 +39,10 @@ const limiter = rateLimit({
     },
 });
 
+// Routes
 app.use('/api', limiter);
 app.use('/api/auth', authRoutes);
+app.use('/api/submissions', codeSubmissionRoutes);
 
 // Health check
 app.get('/api/health', async (req, res) => {
