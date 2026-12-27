@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import { rateLimit } from 'express-rate-limit';
 import authRoutes from './src/routes/authRoutes.js';
 import codeSubmissionRoutes from './src/routes/codeSubmissionRoutes.js';
+import staticAnalysisRoutes from './src/routes/staticAnalysisRoutes.js';
 
 dotenv.config();
 
@@ -43,6 +44,7 @@ const limiter = rateLimit({
 app.use('/api', limiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/submissions', codeSubmissionRoutes);
+app.use('/api/analysis', staticAnalysisRoutes);
 
 // Health check
 app.get('/api/health', async (req, res) => {
