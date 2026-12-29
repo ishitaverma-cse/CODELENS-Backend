@@ -81,6 +81,7 @@ export const getCodeSubmissionById = async ({
             status,
             overall_score,
             summary,
+            ai_response,
             created_at,
             updated_at,
             review_findings (
