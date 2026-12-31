@@ -73,36 +73,37 @@ export const getCodeSubmissionById = async ({
     const { data, error } = await supabase
         .from('code_reviews')
         .select(`
-    id,
-    title,
-    source_code,
-    language,
-    file_name,
-    status,
-    overall_score,
-    summary,
-    ai_response,
-    created_at,
-    updated_at,
-    review_findings (
         id,
-        category,
-        severity,
         title,
-        description,
-        suggestion,
-        line_number,
-        created_at
-    ),
-    complexity_metrics (
-        id,
-        cyclomatic_complexity,
-        lines_of_code,
-        function_count,
-        class_count,
-        file_complexity
-    )
-`)
+        source_code,
+        language,
+        file_name,
+        status,
+        overall_score,
+        summary,
+        ai_response,
+        documentation,
+        created_at,
+        updated_at,
+        review_findings (
+            id,
+            category,
+            severity,
+            title,
+            description,
+            suggestion,
+            line_number,
+            created_at
+        ),
+        complexity_metrics (
+            id,
+            cyclomatic_complexity,
+            lines_of_code,
+            function_count,
+            class_count,
+            file_complexity
+        )
+    `)
         .eq('id', reviewId)
         .maybeSingle();
 
